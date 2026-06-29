@@ -7,6 +7,7 @@ from pages.shopping_cart_page import ShoppingCartPage
 
 @pytest.fixture
 def browser():
+    """Browser sem login. Para testes que nao precisam de autenticacao."""
     driver = DriverFactory.create_driver()
 
     yield driver
@@ -16,6 +17,7 @@ def browser():
 
 @pytest.fixture
 def logged_user(browser):
+    """Browser com usuario logado."""
     login_page = LoginPage(browser)
 
     login_page.open_home()
@@ -31,7 +33,7 @@ def logged_user(browser):
 
 @pytest.fixture
 def cart_with_product(logged_user):
-    """Fixture que garante um carrinho com produto para testes."""
+    """Carrinho com produto adicionado (login + produto no cart)."""
     cart_page = ShoppingCartPage(logged_user)
     cart_page.clear_cart()
 
